@@ -14,7 +14,7 @@ on:
 
 # Trusted publishing: npm authenticates this workflow via OIDC, so no NPM_TOKEN secret is needed. Configure the link on npmjs.com first: package Settings -> Publishing access -> Trusted publishers -> GitHub.
 permissions:
-  contents: write # push the version commit/tag and create the GitHub Release
+  contents: read
   id-token: write # npm trusted publishing (OIDC)
 
 concurrency:
@@ -136,7 +136,7 @@ jobs:
 
       - name: Create GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           VERSION: ${{ steps.bump.outputs.version }}
           PRERELEASE: ${{ steps.bump.outputs.prerelease }}
         run: |
